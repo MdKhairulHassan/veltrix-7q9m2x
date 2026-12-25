@@ -1,4 +1,11 @@
+-- EventHive — Database · queries.sql
+-- Database: PostgreSQL
+-- Tables used: users, events, bookings
+
+
 -- Query 1
+-- Booking history: every matching booking with the attendee's name and event details.
+-- INNER JOIN across all three tables, oldest booking ID first.
 SELECT
     b.id AS booking_id,
     u.name AS attendee_name,
@@ -14,7 +21,10 @@ INNER JOIN events AS e
     ON b.event_id = e.id
 ORDER BY b.id ASC;
 
+
 -- Query 2
+-- Unbooked events: events that have never received any bookings.
+-- NOT EXISTS subquery, ordered by event ID in ascending order.
 SELECT
     e.id AS event_id,
     e.title,
@@ -28,6 +38,10 @@ WHERE NOT EXISTS (
 ORDER BY e.id ASC;
 
 -- Query 3
+-- Upcoming tech events: events with at least one available seat
+-- scheduled on or after February 1, 2027, at 9:00 AM (UTC+06).
+-- WHERE clause for filtering, earliest event date first,
+-- followed by event ID.
 SELECT
     id AS event_id,
     title,
@@ -44,6 +58,10 @@ ORDER BY
     id ASC;
 
 -- Query 4
+-- Event performance: confirmed booking count, tickets sold,
+-- and total revenue for events with more than two confirmed bookings.
+-- INNER JOIN, aggregate functions, GROUP BY and HAVING,
+-- highest revenue first, followed by event ID.
 SELECT
     e.id AS event_id,
     e.title,
